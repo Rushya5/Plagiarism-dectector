@@ -1,0 +1,5 @@
+Natural language processing is a field of artificial intelligence concerned with computer understanding of human language. The goal is a computer capable of understanding the contents of documents.
+
+Additionally, this document contains completely original text about baking cookies. Baking cookies requires flour, sugar, butter, and eggs. You mix them together and bake at 350 degrees for 12 minutes.
+
+Machine learning is a field of inquiry devoted to understanding and building methods that 'learn'. It leverages data to improve performance on some set of tasks.
