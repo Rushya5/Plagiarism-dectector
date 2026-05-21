@@ -1,0 +1,19 @@
+Urban Heat Islands occur when metropolitan regions experience higher temperatures than surrounding rural areas due to dense infrastructure, reduced vegetation, and human activities. The urban heat island effect is a well-documented phenomenon that affects cities worldwide and has significant implications for energy consumption, public health, and environmental quality.
+
+Satellite remote sensing provides an efficient and scalable solution for monitoring land surface temperature and urban thermal environments at regional and global scales. It enables continuous observation of large geographic areas that would be impractical to monitor using ground-based methods. Landsat satellites have been providing continuous Earth observation data since 1972.
+
+Land Surface Temperature is computed using Landsat thermal Band 10 and NDVI-based emissivity correction. The emissivity of the land surface affects the relationship between the brightness temperature measured by the satellite and the actual surface temperature. Accurate emissivity estimation is essential for accurate temperature retrieval from satellite thermal data.
+
+Apache Spark is an open-source distributed computing framework designed for large-scale data processing. It provides an in-memory computing model that is significantly faster than traditional disk-based processing frameworks. Apache Spark is utilized for scalable geospatial processing and Parquet-based storage in distributed analytics pipelines.
+
+The Normalized Difference Vegetation Index is a widely used remote sensing index that measures vegetation density and health. NDVI is computed from the red and near-infrared bands of satellite imagery and ranges from -1 to 1, with higher values indicating denser vegetation. NDVI-based emissivity correction is applied to improve the accuracy of Land Surface Temperature retrieval.
+
+Google Earth Engine is a cloud-based geospatial analysis platform that provides access to a large catalog of satellite imagery and geospatial datasets. It enables large-scale analysis of satellite data without requiring local data storage or processing infrastructure. The platform supports analysis of petabyte-scale datasets using distributed computing.
+
+Heat-risk vulnerability mapping is implemented by combining normalized UHII values with population density information to identify areas where residents are most exposed to thermal stress. Vulnerable populations including the elderly and low-income communities are disproportionately affected by urban heat. Ward-level analysis enables targeted interventions and resource allocation.
+
+The integration of remote sensing and big data analytics enables studying the spatial distribution of urban heat islands across different terrain types and urban morphologies. Big data approaches allow processing of large volumes of satellite imagery that would be impractical with traditional methods. Distributed computing frameworks provide the infrastructure needed for scalable geospatial analysis.
+
+Streamlit is an open-source Python framework for building interactive web applications for data science and machine learning. It enables rapid development of data dashboards without requiring web development expertise. Interactive dashboards provide a user-friendly interface for exploring and visualizing complex geospatial data.
+
+Random Forest is an ensemble machine learning algorithm that builds multiple decision trees and combines their predictions. It is widely used for classification and regression tasks and is known for its robustness and ability to handle high-dimensional data. Spark MLlib provides scalable implementations of Random Forest for distributed computing environments.

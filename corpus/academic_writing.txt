@@ -1,0 +1,19 @@
+Academic integrity is the moral code or ethical policy of academia. The term encompasses values such as avoidance of cheating or plagiarism, maintenance of academic standards, honesty and rigor in research, and the proper attribution of sources.
+
+Plagiarism is the representation of another author's language, thoughts, ideas, or expressions as one's own original work. In educational contexts, there are differing definitions of plagiarism depending on the institution. Plagiarism is considered a violation of academic integrity and a breach of journalistic ethics.
+
+Citation is a reference to a published or unpublished source. More precisely, a citation is an abbreviated alphanumeric expression embedded in the body of an intellectual work that denotes an entry in the bibliographic references section of the work for the purpose of acknowledging the relevance of the works of others to the topic of discussion at the spot where the citation appears.
+
+Paraphrasing is the process of restating the meaning of a text using different words. It is used to clarify the meaning of a text, to avoid plagiarism, and to make the text more accessible to a wider audience. Effective paraphrasing requires a thorough understanding of the original text.
+
+Research methodology refers to the specific procedures or techniques used to identify, select, process, and analyze information about a topic. In a research paper, the methodology section allows the reader to critically evaluate a study's overall validity and reliability.
+
+A literature review is a comprehensive summary of previous research on a topic. The literature review surveys scholarly articles, books, and other sources relevant to a particular area of research. The review should enumerate, describe, summarize, objectively evaluate and clarify this previous research.
+
+Peer review is the evaluation of work by one or more people with similar competencies as the producers of the work. It functions as a form of self-regulation by qualified members of a profession within the relevant field. Peer review methods are used to maintain quality standards, improve performance, and provide credibility.
+
+The scientific method is an empirical method of acquiring knowledge that has characterized the development of science since at least the 17th century. It involves careful observation, applying rigorous skepticism about what is observed, given that cognitive assumptions can distort how one interprets the observation.
+
+Data analysis is a process of inspecting, cleansing, transforming, and modeling data with the goal of discovering useful information, informing conclusions, and supporting decision-making. Data analysis has multiple facets and approaches, encompassing diverse techniques under a variety of names.
+
+Statistical significance is a determination by an analyst that the results in the data are not explainable by chance alone. Statistical hypothesis testing is the method by which the analyst makes this determination. This test provides a p-value, which is the probability of observing results as extreme as those in the data, assuming the results are truly due to chance alone.

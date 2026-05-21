@@ -1,0 +1,59 @@
+Computer vision is an interdisciplinary scientific field that deals with how computers can gain high-level understanding from digital images or videos. From the perspective of engineering, it seeks to understand and automate tasks that the human visual system can do.
+
+Image classification is the task of assigning a label to an image from a predefined set of categories. Convolutional neural networks have become the dominant approach for image classification since AlexNet won the ImageNet competition in 2012.
+
+Object detection is a computer vision technique that allows us to identify and locate objects in an image or video. With this kind of identification and localization, object detection can be used to count objects in a scene and determine their precise locations.
+
+Semantic segmentation is the task of assigning a class label to every pixel in an image. Unlike object detection, which draws bounding boxes around objects, semantic segmentation provides a more detailed understanding of the scene at the pixel level.
+
+Instance segmentation combines object detection and semantic segmentation to detect each object instance and segment it from the background. Mask R-CNN is a popular framework for instance segmentation that extends Faster R-CNN by adding a branch for predicting segmentation masks.
+
+Feature extraction is the process of transforming raw data into a set of features that can be used for machine learning. In computer vision, features are typically extracted from images using convolutional neural networks, which learn hierarchical representations of visual data.
+
+The ResNet architecture introduced residual connections that allow gradients to flow directly through the network, enabling training of very deep networks. ResNet-50 and ResNet-101 are commonly used as backbone networks for various computer vision tasks.
+
+The VGG network architecture uses very small convolution filters and has shown that the depth of the network is a critical component for achieving strong performance. VGGNet demonstrated that increasing the depth of the network using small convolution filters significantly improves performance.
+
+The YOLO (You Only Look Once) algorithm frames object detection as a regression problem to spatially separated bounding boxes and associated class probabilities. YOLO is extremely fast and can process images in real-time, making it suitable for applications requiring fast detection.
+
+Generative adversarial networks have been applied to image synthesis, image-to-image translation, and super-resolution. The generator network learns to produce realistic images while the discriminator network learns to distinguish real images from generated ones.
+
+Image segmentation divides an image into multiple segments or regions to simplify its representation. The goal of segmentation is to change the representation of an image into something more meaningful and easier to analyze.
+
+Optical flow estimation is the task of computing the motion of objects between consecutive frames of a video. Optical flow has applications in video compression, object tracking, and action recognition.
+
+Pose estimation is the task of detecting the position and orientation of a person or object in an image. Human pose estimation involves detecting the locations of key body joints such as the head, shoulders, elbows, wrists, hips, knees, and ankles.
+
+Image super-resolution is the task of reconstructing a high-resolution image from a low-resolution input. Deep learning methods have significantly improved the quality of super-resolution compared to traditional interpolation methods.
+
+Depth estimation is the task of predicting the depth of each pixel in an image. Monocular depth estimation uses a single image to predict depth, while stereo depth estimation uses two images taken from slightly different viewpoints.
+
+The attention mechanism has been successfully applied to computer vision tasks. The Vision Transformer (ViT) applies the transformer architecture directly to sequences of image patches and achieves competitive results on image classification benchmarks.
+
+Data augmentation is a technique used to increase the diversity of training data by applying random transformations such as rotation, flipping, cropping, and color jittering. Data augmentation helps prevent overfitting and improves the generalization of deep learning models.
+
+Transfer learning in computer vision involves using a model pre-trained on a large dataset such as ImageNet and fine-tuning it on a smaller target dataset. This approach is particularly effective when the target dataset is small.
+
+Batch normalization normalizes the activations of each layer to have zero mean and unit variance, which helps stabilize training and allows the use of higher learning rates. It has become a standard component in modern deep learning architectures.
+
+The encoder-decoder architecture is commonly used for dense prediction tasks such as semantic segmentation and depth estimation. The encoder extracts features at multiple scales while the decoder upsamples the features to produce the final prediction.
+
+Anchor-based object detectors such as Faster R-CNN and SSD use predefined anchor boxes of various scales and aspect ratios to detect objects at different sizes. The network predicts offsets from these anchors to localize objects.
+
+Anchor-free object detectors such as FCOS and CenterNet directly predict the center point and size of objects without using predefined anchors. These methods are simpler and often achieve competitive performance compared to anchor-based methods.
+
+The feature pyramid network (FPN) builds a multi-scale feature pyramid from a single-scale input image. FPN enables detection of objects at multiple scales by combining features from different levels of the backbone network.
+
+Deformable convolutional networks introduce learnable offsets to the regular grid sampling locations of standard convolutions. This allows the network to adapt its receptive field to the geometric transformations of objects.
+
+Non-maximum suppression (NMS) is a post-processing step used in object detection to remove duplicate detections. NMS keeps only the detection with the highest confidence score when multiple detections overlap significantly.
+
+The intersection over union (IoU) metric measures the overlap between a predicted bounding box and the ground truth bounding box. IoU is used as a threshold to determine whether a detection is a true positive or false positive.
+
+Mean average precision (mAP) is the standard evaluation metric for object detection. It is computed by averaging the average precision across all object categories and IoU thresholds.
+
+Image preprocessing steps such as normalization, resizing, and padding are essential for preparing images for deep learning models. Normalization typically involves subtracting the mean and dividing by the standard deviation of the training dataset.
+
+Convolutional neural networks consist of convolutional layers, pooling layers, and fully connected layers. Convolutional layers apply learned filters to the input to extract local features, while pooling layers reduce the spatial dimensions of the feature maps.
+
+The receptive field of a neuron in a convolutional neural network is the region of the input image that influences the neuron's activation. Deeper layers have larger receptive fields and capture more global features.

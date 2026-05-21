@@ -1,0 +1,59 @@
+Remote sensing is the acquisition of information about an object or phenomenon without making physical contact with the object. In modern usage, the term generally refers to the use of satellite or aircraft-based sensor technologies to detect and classify objects on Earth.
+
+Satellite remote sensing provides an efficient and scalable solution for monitoring land surface temperature and urban thermal environments at regional and global scales. It enables continuous observation of large geographic areas that would be impractical to monitor using ground-based methods.
+
+Landsat satellites have been providing continuous Earth observation data since 1972, making them one of the longest-running satellite programs for land surface monitoring. Landsat imagery is widely used for land use and land cover change detection, vegetation monitoring, and urban heat island analysis.
+
+Landsat-8 and Landsat-9 Collection-2 Level-2 datasets provide surface reflectance and surface temperature products that are atmospherically corrected and ready for scientific analysis. These datasets are acquired from the USGS EarthExplorer platform and accessed through Google Earth Engine.
+
+The Landsat scenes provide multispectral and thermal infrared bands with a spatial resolution of 30 meters. Thermal Band 10 is used for Land Surface Temperature retrieval, while the surface reflectance bands are used for vegetation index computation and land cover analysis.
+
+QA PIXEL bands are utilized for cloud and cloud-shadow masking during preprocessing to ensure data quality. Cloud masking is an essential preprocessing step that removes contaminated pixels from satellite imagery before analysis.
+
+MODIS (Moderate Resolution Imaging Spectroradiometer) thermal products provide 8-day composite Land Surface Temperature observations at 1 km spatial resolution. MODIS datasets support temporal heat-wave analysis, seasonal temperature analysis, and daytime and nighttime temperature comparisons.
+
+The MODIS Land Surface Temperature products are widely used for urban heat island studies due to their high temporal resolution and global coverage. These products enable researchers to monitor temperature variations over time and detect heat wave events.
+
+Sentinel-5P TROPOMI provides atmospheric composition data including nitrogen dioxide column density, which is used for analyzing air quality correlation with urban heat islands. The dataset is accessed through Google Earth Engine and supports environmental correlation analysis.
+
+Google Earth Engine is a cloud-based geospatial analysis platform that provides access to a large catalog of satellite imagery and geospatial datasets. It enables large-scale analysis of satellite data without requiring local data storage or processing infrastructure.
+
+Land Surface Temperature is a key parameter for studying urban heat islands, climate change, and environmental monitoring. It represents the temperature of the Earth's surface as measured by satellite thermal sensors and is influenced by land cover, vegetation, and urban development.
+
+Land Surface Temperature is computed using Landsat thermal Band 10 and NDVI-based emissivity correction. The emissivity of the land surface affects the relationship between the brightness temperature measured by the satellite and the actual surface temperature.
+
+The Normalized Difference Vegetation Index (NDVI) is a widely used remote sensing index that measures vegetation density and health. NDVI is computed from the red and near-infrared bands of satellite imagery and ranges from -1 to 1, with higher values indicating denser vegetation.
+
+NDVI-based emissivity correction is applied to improve the accuracy of Land Surface Temperature retrieval from Landsat thermal data. Vegetation cover significantly affects surface emissivity, and accurate emissivity estimation is essential for accurate temperature retrieval.
+
+ESA WorldCover 2021 is a global land cover map produced by the European Space Agency at 10 meter spatial resolution. It provides information on land cover classes including built-up areas, vegetation, water bodies, and bare land, and is used for urban classification and surface characterization.
+
+The GPW v4 Population Density dataset from SEDAC/CIESIN provides gridded population density information at global scale. Population density data is used for heat-risk vulnerability assessment by combining thermal exposure with demographic information.
+
+GIS (Geographic Information Systems) are systems designed to capture, store, manipulate, analyze, manage, and present spatial or geographic data. GIS tools are widely used in urban planning, environmental monitoring, and remote sensing analysis.
+
+Geospatial analysis involves the processing and analysis of data that has a geographic or spatial component. It includes operations such as spatial joins, buffer analysis, overlay analysis, and interpolation that are used to extract insights from geographic data.
+
+GeoTIFF is a standard format for storing georeferenced raster data. GeoTIFF files contain both the image data and the geographic metadata needed to position the image on the Earth's surface, including the coordinate reference system and spatial resolution.
+
+Reprojection is the process of converting spatial data from one coordinate reference system to another. It is a common preprocessing step in remote sensing analysis when combining data from different sources that use different coordinate systems.
+
+Resampling is the process of changing the spatial resolution of a raster dataset. It is used when combining datasets with different spatial resolutions or when preparing data for analysis at a specific scale.
+
+Spatial resolution refers to the size of the smallest feature that can be detected by a remote sensing system. Higher spatial resolution means smaller features can be detected, but also results in larger data volumes.
+
+Temporal resolution refers to the frequency with which a satellite revisits the same location. Higher temporal resolution enables more frequent monitoring of dynamic phenomena such as urban heat islands and vegetation changes.
+
+Multispectral imagery captures data in multiple wavelength bands across the electromagnetic spectrum. Different land cover types have characteristic spectral signatures that can be used to identify and classify them in multispectral imagery.
+
+Thermal infrared remote sensing measures the thermal emission from the Earth's surface. Thermal infrared bands are used to measure land surface temperature and detect thermal anomalies such as urban heat islands and industrial heat sources.
+
+Image preprocessing in remote sensing includes operations such as radiometric calibration, atmospheric correction, cloud masking, and geometric correction. These steps are necessary to convert raw satellite data into analysis-ready products.
+
+Atmospheric correction removes the effects of the atmosphere on satellite measurements to retrieve surface reflectance values. It is an essential preprocessing step for quantitative remote sensing analysis.
+
+Land use and land cover classification involves assigning land cover categories to pixels in satellite imagery. Machine learning algorithms such as Random Forest and Support Vector Machines are commonly used for land cover classification.
+
+Change detection is the process of identifying differences in the state of an object or phenomenon by observing it at different times. In remote sensing, change detection is used to monitor land use change, deforestation, urban expansion, and other dynamic processes.
+
+Spatial interpolation is the process of estimating values at unsampled locations based on values at sampled locations. Common spatial interpolation methods include kriging, inverse distance weighting, and spline interpolation.

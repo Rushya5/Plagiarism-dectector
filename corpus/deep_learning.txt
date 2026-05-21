@@ -1,0 +1,27 @@
+Deep learning is a subset of machine learning that uses neural networks with many layers to learn representations of data with multiple levels of abstraction. These methods have dramatically improved the state-of-the-art in speech recognition, visual object recognition, object detection, and many other domains.
+
+Convolutional neural networks (CNNs) are a class of deep neural networks most commonly applied to analyzing visual imagery. They are also known as shift invariant or space invariant artificial neural networks, based on the shared-weight architecture of the convolution kernels that scan the hidden layers and translation invariance characteristics.
+
+Recurrent neural networks (RNNs) are a class of artificial neural networks where connections between nodes can create a cycle, allowing output from some nodes to affect subsequent input to the same nodes. This allows it to exhibit temporal dynamic behavior. Derived from feedforward neural networks, RNNs can use their internal state to process variable length sequences of inputs.
+
+Long short-term memory (LSTM) is an artificial recurrent neural network architecture used in the field of deep learning. Unlike standard feedforward neural networks, LSTM has feedback connections. It can process not only single data points, but also entire sequences of data, making it useful for tasks such as speech recognition, machine translation, and time series analysis.
+
+The attention mechanism in neural networks is a technique that mimics cognitive attention. It enhances important parts of the input data and fades out the rest. The attention mechanism was introduced to improve the performance of the encoder-decoder model for machine translation.
+
+Generative adversarial networks (GANs) are a class of machine learning frameworks designed by Ian Goodfellow and his colleagues in June 2014. Two neural networks contest with each other in a game. Given a training set, this technique learns to generate new data with the same statistics as the training set.
+
+Transfer learning is a machine learning method where a model developed for a task is reused as the starting point for a model on a second task. It is a popular approach in deep learning where pre-trained models are used as the starting point on computer vision and natural language processing tasks.
+
+Batch normalization is a technique for training very deep neural networks that standardizes the inputs to a layer for each mini-batch. This has the effect of stabilizing the learning process and dramatically reducing the number of training epochs required to train deep networks.
+
+Dropout is a regularization technique for reducing overfitting in neural networks by preventing complex co-adaptations on training data. It is a very efficient way of performing model averaging with neural networks. The term dropout refers to dropping out units in a neural network.
+
+The vanishing gradient problem is a difficulty found in training artificial neural networks with gradient-based learning methods and backpropagation. In such methods, each of the neural network's weights receives an update proportional to the partial derivative of the error function with respect to the current weight in each iteration of training.
+
+Autoencoders are a type of artificial neural network used to learn efficient codings of unlabeled data. The encoding is validated and refined by attempting to regenerate the input from the encoding. The autoencoder learns a representation for a set of data, typically for dimensionality reduction.
+
+Semantic similarity is a metric defined over a set of documents or terms, where the idea of distance between items is based on the likeness of their meaning or semantic content as opposed to lexicographical similarity. These are mathematical tools used to estimate the strength of the semantic relationship between units of language.
+
+Plagiarism detection systems use natural language processing techniques to identify copied or paraphrased content. Modern systems leverage sentence embeddings to capture semantic meaning, allowing detection of paraphrased text that would be missed by simple string matching algorithms.
+
+Cosine similarity is a metric used to measure how similar two documents are irrespective of their size. Mathematically, it measures the cosine of the angle between two vectors projected in a multi-dimensional space. The cosine similarity is advantageous because even if the two similar documents are far apart by the Euclidean distance, they could still be oriented closer together.

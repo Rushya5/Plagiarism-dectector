@@ -1,0 +1,49 @@
+The transformer architecture was introduced in the paper "Attention Is All You Need" and has since become the dominant architecture for natural language processing tasks. The transformer uses self-attention mechanisms to process sequences in parallel, unlike recurrent neural networks which process sequences sequentially.
+
+Self-attention allows each position in a sequence to attend to all other positions, enabling the model to capture long-range dependencies. The attention score between two positions is computed as the dot product of their query and key vectors, scaled by the square root of the dimension.
+
+Multi-head attention applies multiple attention functions in parallel, allowing the model to jointly attend to information from different representation subspaces. The outputs of the multiple attention heads are concatenated and linearly projected to produce the final output.
+
+The BERT model uses a bidirectional transformer encoder to learn contextual representations of text. BERT is pre-trained on two tasks: masked language modeling and next sentence prediction. The pre-trained model can be fine-tuned on downstream tasks with minimal task-specific architecture changes.
+
+GPT (Generative Pre-trained Transformer) uses a unidirectional transformer decoder to generate text. GPT is pre-trained on a large corpus of text using the language modeling objective and can be fine-tuned on downstream tasks.
+
+Residual connections, also known as skip connections, allow gradients to flow directly through the network by adding the input of a layer to its output. Residual connections were introduced in ResNet and have since been adopted in many other architectures.
+
+Layer normalization normalizes the activations across the features of a single training example, as opposed to batch normalization which normalizes across the batch dimension. Layer normalization is commonly used in transformer models.
+
+The softmax function converts a vector of real numbers into a probability distribution. It is commonly used in the output layer of classification networks and in the attention mechanism to compute attention weights.
+
+Backpropagation is the algorithm used to compute the gradients of the loss function with respect to the network parameters. It applies the chain rule of calculus to efficiently compute gradients by propagating errors backward through the network.
+
+Stochastic gradient descent (SGD) is an optimization algorithm that updates the network parameters using the gradient computed on a small random subset of the training data called a mini-batch. SGD with momentum and adaptive learning rate methods such as Adam are commonly used in practice.
+
+The learning rate is one of the most important hyperparameters in deep learning. A learning rate that is too high can cause the training to diverge, while a learning rate that is too low can cause slow convergence. Learning rate scheduling techniques such as cosine annealing and warm restarts are commonly used.
+
+Weight initialization is an important factor in the training of deep neural networks. Poor initialization can lead to vanishing or exploding gradients. Methods such as Xavier initialization and He initialization are designed to maintain the variance of activations throughout the network.
+
+Regularization techniques are used to prevent overfitting in deep learning models. Common regularization techniques include L1 and L2 regularization, dropout, early stopping, and data augmentation.
+
+The vanishing gradient problem occurs when the gradients become very small as they are propagated backward through the network, making it difficult to train deep networks. Techniques such as residual connections, batch normalization, and careful weight initialization help mitigate this problem.
+
+Hyperparameter tuning is the process of finding the optimal values for the hyperparameters of a machine learning model. Common hyperparameters include the learning rate, batch size, number of layers, and number of units per layer.
+
+Ensemble methods combine multiple models to improve performance. Common ensemble methods include bagging, boosting, and stacking. In deep learning, ensembles of neural networks are often used to improve accuracy and robustness.
+
+Knowledge distillation is a model compression technique that trains a smaller student model to mimic the behavior of a larger teacher model. The student model is trained to match the soft predictions of the teacher model, which contain more information than the hard labels.
+
+Neural architecture search (NAS) is the process of automatically designing neural network architectures. NAS methods use reinforcement learning, evolutionary algorithms, or gradient-based methods to search for architectures that achieve high performance on a target task.
+
+Quantization reduces the precision of the weights and activations of a neural network from floating-point to lower-precision formats such as 8-bit integers. Quantization reduces the memory footprint and computational cost of neural networks, enabling deployment on resource-constrained devices.
+
+Pruning removes redundant or unimportant weights from a neural network to reduce its size and computational cost. Structured pruning removes entire filters or layers, while unstructured pruning removes individual weights.
+
+Federated learning is a machine learning approach that trains models on distributed data without centralizing the data. Each client trains a local model on its own data and sends the model updates to a central server, which aggregates the updates to produce a global model.
+
+Continual learning, also known as lifelong learning, is the ability of a model to learn new tasks without forgetting previously learned tasks. Catastrophic forgetting is a major challenge in continual learning, where learning new tasks causes the model to forget previously learned tasks.
+
+Meta-learning, also known as learning to learn, is the process of designing models that can quickly adapt to new tasks with few examples. Meta-learning methods such as MAML and Prototypical Networks have shown promising results on few-shot learning benchmarks.
+
+Graph neural networks (GNNs) extend deep learning to graph-structured data. GNNs learn representations of nodes and edges by aggregating information from neighboring nodes. They have been applied to tasks such as node classification, link prediction, and graph classification.
+
+Capsule networks are a type of neural network that uses capsules, which are groups of neurons that represent the presence and properties of an entity. Capsule networks are designed to be more robust to viewpoint changes than convolutional neural networks.

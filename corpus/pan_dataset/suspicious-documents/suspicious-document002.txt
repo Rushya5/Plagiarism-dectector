@@ -1,0 +1,19 @@
+Cities tend to be warmer than their rural surroundings because of the concentration of buildings, roads, and human activity that absorbs and retains heat. This urban heat island phenomenon is observed globally and affects energy use, air quality, and human health in metropolitan areas.
+
+Earth observation satellites enable continuous monitoring of surface temperatures across large geographic regions. This approach overcomes the spatial limitations of ground-based weather stations and provides data at scales relevant to urban planning. Landsat has been collecting land surface data for over five decades.
+
+Surface temperature from Landsat thermal imagery is derived using the thermal band and vegetation-based emissivity corrections. The accuracy of temperature retrieval depends on correctly estimating how efficiently the surface emits thermal radiation. Vegetation cover significantly influences emissivity values used in temperature calculations.
+
+Distributed data processing frameworks like Apache Spark enable analysis of massive geospatial datasets that cannot fit in single-machine memory. In-memory computation provides substantial speed advantages over disk-based processing. Spark is widely used for scalable raster analytics and spatial data pipelines.
+
+The ratio of near-infrared to red reflectance, known as NDVI, quantifies vegetation greenness and density. Values close to 1 indicate dense healthy vegetation while values near 0 or negative indicate bare soil or water. This index is routinely used to correct thermal satellite data for surface emissivity.
+
+Cloud-based platforms like Google Earth Engine provide access to decades of satellite imagery alongside the computational resources to analyze it. Users can run geospatial analyses at planetary scale without managing local infrastructure. This democratizes access to remote sensing data for researchers worldwide.
+
+Combining thermal exposure data with population density maps reveals which urban communities face the greatest heat risk. Elderly residents and those without access to cooling are particularly vulnerable during heat waves. Mapping heat risk at the ward or neighborhood level supports targeted public health interventions.
+
+Integrating satellite observations with distributed computing enables analysis of urban heat patterns across entire cities and regions. Processing large raster datasets in parallel dramatically reduces computation time compared to sequential approaches. This scalability is essential for monitoring heat islands across multiple cities simultaneously.
+
+Python-based dashboard frameworks allow data scientists to build interactive visualization tools without web development expertise. These tools enable non-technical stakeholders to explore geospatial data through maps, charts, and time series plots. Real-time dashboards support decision-making for urban planners and emergency managers.
+
+Ensemble tree methods that aggregate predictions from many decision trees are robust to noise and effective on high-dimensional data. Distributed implementations of these algorithms scale to datasets too large for single-machine processing. Such models are used to forecast urban temperature conditions from historical satellite observations.

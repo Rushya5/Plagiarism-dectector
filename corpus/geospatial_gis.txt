@@ -1,0 +1,59 @@
+Geospatial analytics is the process of gathering, manipulating, and displaying geographic information system data. It involves the use of geographic data to identify spatial patterns, relationships, and trends that can inform decision-making.
+
+A distributed geospatial analytics framework integrates multiple data sources, processing tools, and visualization components to enable large-scale spatial analysis. Such frameworks are designed to handle the volume, velocity, and variety of geospatial big data.
+
+Spatial joins combine attributes from two spatial datasets based on their geographic relationship. For example, a spatial join can be used to assign ward-level attributes to individual pixels based on their location within ward boundaries.
+
+Ward-level aggregation involves computing summary statistics for each administrative ward by aggregating pixel-level data within ward boundaries. This operation is commonly used in urban analytics to produce ward-level indicators for planning and policy purposes.
+
+Zonal statistics compute summary statistics such as mean, maximum, minimum, and standard deviation for pixels within defined zones. In urban heat island analysis, zonal statistics are used to compute average temperatures for different land cover types or administrative units.
+
+Coordinate reference systems define how geographic coordinates are mapped to locations on the Earth's surface. Common coordinate reference systems include WGS84 (geographic coordinates) and UTM (projected coordinates).
+
+Spatial resolution of 30 meters means that each pixel in the satellite image represents a 30 meter by 30 meter area on the ground. This resolution is sufficient for urban-scale analysis but may not capture fine-scale features such as individual buildings.
+
+The spatial distribution of urban heat islands varies across different parts of a city depending on land cover, building density, and vegetation cover. Mapping the spatial distribution of heat islands enables identification of hot spots that require targeted interventions.
+
+Spatio-temporal analysis examines how spatial patterns change over time. In urban heat island research, spatio-temporal analysis reveals how heat island intensity and spatial extent evolve in response to urbanization and seasonal climate variations.
+
+Heat-wave detection involves identifying periods when temperatures exceed a defined threshold for a sustained period. Satellite-derived temperature data enables detection of heat waves at high spatial resolution across large geographic areas.
+
+Seasonal decomposition separates a time series into trend, seasonal, and residual components. Seasonal decomposition of urban temperature data reveals the contribution of seasonal climate variations to observed temperature patterns.
+
+Population density is a measure of the number of people per unit area. High population density areas are particularly vulnerable to urban heat island effects because more people are exposed to elevated temperatures.
+
+The Heat-Risk Index combines thermal exposure with population vulnerability to identify areas where residents face the greatest risk from urban heat. It is computed by combining normalized UHII values with population density information.
+
+Vulnerability mapping identifies areas and populations that are most susceptible to the negative impacts of urban heat. Factors that contribute to heat vulnerability include age, income, access to cooling, and pre-existing health conditions.
+
+Administrative boundaries such as ward boundaries are used to aggregate and report spatial data at the administrative level. Ward-level analysis enables targeted policy interventions and resource allocation.
+
+The Open Government Data (OGD) India platform provides access to government datasets including administrative boundaries, demographic data, and infrastructure information. Open data initiatives enable researchers and developers to build applications using government data.
+
+Multi-source data integration combines data from multiple sensors and platforms to improve the accuracy and comprehensiveness of analysis. Integrating Landsat, MODIS, Sentinel, and weather station data provides a more complete picture of urban thermal environments.
+
+Data fusion combines information from multiple sources to produce a more accurate and complete dataset than any single source could provide. In remote sensing, data fusion is used to combine high-resolution spatial data with high-frequency temporal data.
+
+Spatial statistics involves the application of statistical methods to spatial data. Spatial statistics methods such as spatial autocorrelation, kriging, and geographically weighted regression account for the spatial dependence of geographic data.
+
+The Moran's I statistic measures spatial autocorrelation, which is the degree to which similar values cluster together in space. Positive spatial autocorrelation indicates that similar values tend to be located near each other, which is typical for urban heat island patterns.
+
+Urban morphology refers to the physical form and structure of urban areas, including building height, street layout, and land use patterns. Urban morphology significantly influences the urban heat island effect by affecting wind flow, solar radiation, and heat storage.
+
+Land cover classification assigns land cover categories to pixels in satellite imagery based on their spectral characteristics. Common land cover classes include built-up areas, vegetation, water bodies, bare land, and agricultural land.
+
+Built-up area identification involves detecting and mapping areas covered by buildings and other impervious surfaces. Built-up areas are associated with higher land surface temperatures due to the heat-absorbing properties of urban materials.
+
+Vegetation analysis involves mapping and monitoring vegetation cover using remote sensing data. Vegetation indices such as NDVI and EVI are used to assess vegetation density, health, and seasonal variation.
+
+Urban surface characterization involves analyzing the physical properties of urban surfaces including albedo, emissivity, and thermal capacity. Surface properties significantly influence the urban energy balance and heat island intensity.
+
+The urban energy balance describes the exchange of energy between the urban surface and the atmosphere. It includes incoming solar radiation, outgoing longwave radiation, sensible heat flux, latent heat flux, and anthropogenic heat.
+
+Evapotranspiration is the combined process of evaporation from the soil and transpiration from plants. Urban areas have lower evapotranspiration rates than vegetated areas due to reduced vegetation cover and impervious surfaces, contributing to higher temperatures.
+
+Impervious surfaces are surfaces that prevent water infiltration into the soil, such as roads, parking lots, and rooftops. The proportion of impervious surfaces in an urban area is strongly correlated with urban heat island intensity.
+
+Smart city applications use data and technology to improve the efficiency and sustainability of urban services. Urban heat island monitoring systems provide data that can inform smart city planning decisions related to green infrastructure, energy efficiency, and public health.
+
+Real-time monitoring systems continuously collect and process data to provide up-to-date information about current conditions. Real-time urban heat island monitoring enables timely response to heat wave events and supports emergency management.

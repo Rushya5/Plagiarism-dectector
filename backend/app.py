@@ -1,155 +1,251 @@
+"""
+app.py
+------
+Flask REST API for the Plagiarism Detection System.
+
+Endpoints
+---------
+POST /api/analyze          – Analyse an uploaded document
+POST /api/evaluate         – Threshold-tuning evaluation
+GET  /api/corpus/status    – Corpus health check
+POST /api/corpus/rebuild   – Trigger corpus rebuild
+GET  /api/health           – Server health check
+"""
+
 import os
 import sys
-import pickle
-import numpy as np
+
+# Fix OMP threading conflict on macOS (FAISS + PyTorch)
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
+# ── Make project root importable ──────────────────────────────────────────────
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-from werkzeug.utils import secure_filename
-from sentence_transformers import SentenceTransformer
-from sklearn.metrics.pairwise import cosine_similarity
 
-# Add the project root to sys.path so 'utils' can be imported
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
+from backend.plagiarism_engine import PlagiarismEngine
 from utils.text_extraction import extract_text
 from utils.preprocessing import get_sentences
+from utils.file_handler import save_upload, cleanup, allowed_file
 
+# ── App setup ─────────────────────────────────────────────────────────────────
 app = Flask(__name__)
-CORS(app)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
-UPLOAD_FOLDER = 'uploads'
+UPLOAD_FOLDER    = os.path.join(ROOT, "uploads")
+EMBEDDINGS_FILE  = os.path.join(ROOT, "models", "corpus_embeddings.pkl")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
-EMBEDDINGS_FILE = 'corpus_embeddings.pkl'
-MODEL_NAME = 'all-MiniLM-L6-v2'
+app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024   # 20 MB hard limit
 
-# Load model globally
-print(f"Loading SBERT model ({MODEL_NAME})...")
-model = SentenceTransformer(MODEL_NAME)
+# ── Initialise engine (once at startup) ───────────────────────────────────────
+print("[App] Initialising Plagiarism Engine …")
+engine = PlagiarismEngine(embeddings_path=EMBEDDINGS_FILE)
+print("[App] Engine ready. Starting Flask server …")
 
-# Load corpus globally
-corpus_data = []
-if os.path.exists(EMBEDDINGS_FILE):
-    print("Loading corpus embeddings...")
-    with open(EMBEDDINGS_FILE, 'rb') as f:
-        corpus_data = pickle.load(f)
-else:
-    print(f"Warning: {EMBEDDINGS_FILE} not found. Corpus is empty. Please run corpus_preprocessing_script.py")
 
-@app.route('/api/analyze', methods=['POST'])
-def analyze_document():
-    if 'file' not in request.files:
-        return jsonify({'error': 'No file part in the request'}), 400
-        
-    file = request.files['file']
-    if file.filename == '':
-        return jsonify({'error': 'No selected file'}), 400
-        
-    threshold = request.form.get('threshold', 75, type=float) / 100.0
+# ── Helper ────────────────────────────────────────────────────────────────────
 
-    if file:
-        filename = secure_filename(file.filename)
-        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-        file.save(filepath)
-        
-        try:
-            # 1. Extract and preprocess
-            text = extract_text(filepath)
-            sentences = get_sentences(text)
-            
-            if not sentences:
-                return jsonify({'error': 'No valid sentences could be extracted from the document.'}), 400
-            
-            if not corpus_data:
-                return jsonify({'error': 'Internal corpus is empty. Please build corpus first.'}), 500
-                
-            # Prepare corpus vectors
-            corpus_embeddings = np.array([item['embedding'] for item in corpus_data])
-            
-            # 2. Embed uploaded document sentences
-            doc_embeddings = model.encode(sentences, show_progress_bar=False)
-            
-            # 3. Compute similarities
-            # doc_embeddings shape: (num_sentences, embedding_dim)
-            # corpus_embeddings shape: (corpus_size, embedding_dim)
-            similarities = cosine_similarity(doc_embeddings, corpus_embeddings)
-            
-            # 4. Find matches
-            results = []
-            plagiarized_count = 0
-            
-            for i, sent in enumerate(sentences):
-                # Get max similarity for this sentence against the corpus
-                max_sim_idx = np.argmax(similarities[i])
-                max_sim_score = similarities[i][max_sim_idx]
-                
-                status = "clean"
-                if max_sim_score >= threshold:
-                    status = "plagiarized"
-                    plagiarized_count += 1
-                elif max_sim_score >= threshold * 0.8:
-                    status = "suspicious"
-                    
-                match_info = {
-                    "text": sent,
-                    "status": status,
-                    "similarity": round(float(max_sim_score) * 100, 2),
-                    "source": corpus_data[max_sim_idx]['source'] if status != "clean" else None,
-                    "matchedExcerpt": corpus_data[max_sim_idx]['sentence'] if status != "clean" else None
-                }
-                results.append(match_info)
-                
-            # 5. Aggregate
-            plagiarism_percentage = (plagiarized_count / len(sentences)) * 100
-            
-            response = {
-                "overallSimilarity": round(plagiarism_percentage, 2),
-                "verdict": "Plagiarized" if plagiarism_percentage >= (threshold * 100) else ("Suspicious" if plagiarism_percentage >= (threshold * 80) else "Clean"),
-                "sentences": results,
-                "sources": _aggregate_sources(results, threshold)
-            }
-            
-            # Cleanup upload
-            os.remove(filepath)
-            
-            return jsonify(response)
-            
-        except Exception as e:
-            if os.path.exists(filepath):
-                os.remove(filepath)
-            return jsonify({'error': str(e)}), 500
+def _parse_threshold(raw) -> float:
+    """Parse threshold from request (accepts 0–100 or 0.0–1.0)."""
+    try:
+        val = float(raw)
+    except (TypeError, ValueError):
+        return 0.75
+    # If user sends 75 (percent), convert to 0.75
+    return val / 100.0 if val > 1.0 else val
 
-def _aggregate_sources(sentences, threshold):
-    sources = {}
-    for s in sentences:
-        if s['status'] != 'clean' and s['source']:
-            src = s['source']
-            if src not in sources:
-                sources[src] = {
-                    "title": src,
-                    "matchedSentences": 0,
-                    "highestSimilarity": 0,
-                    "excerpt": s['matchedExcerpt'],
-                    "corpus": "academic" # default or dummy for UI compatibility
-                }
-            sources[src]["matchedSentences"] += 1
-            if s['similarity'] > sources[src]["highestSimilarity"]:
-                sources[src]["highestSimilarity"] = s['similarity']
-                sources[src]["excerpt"] = s['matchedExcerpt']
-                
-    result_sources = []
-    for src, data in sources.items():
-        result_sources.append({
-            "title": data["title"],
-            "url": None,
-            "similarity": data["highestSimilarity"],
-            "corpus": data["corpus"],
-            "matchedSentences": data["matchedSentences"],
-            "excerpt": data["excerpt"]
+
+# ── Routes ────────────────────────────────────────────────────────────────────
+
+@app.route("/api/health", methods=["GET"])
+def health():
+    """Simple liveness probe."""
+    return jsonify({
+        "status":        "ok",
+        "corpusLoaded":  len(engine.corpus_data) > 0,
+        "corpusSize":    len(engine.corpus_data),
+        "corpusType":    engine.corpus_type,
+        "faissEnabled":  engine.faiss_index is not None,
+        "modelUsed":     engine.model_name,
+    })
+
+
+@app.route("/api/corpus/status", methods=["GET"])
+def corpus_status():
+    """Return corpus metadata."""
+    if not engine.corpus_data:
+        return jsonify({
+            "loaded":   False,
+            "size":     0,
+            "sources":  [],
+            "message":  (
+                "Corpus not loaded. "
+                "Run build_pan_corpus.py (PAN) or corpus_preprocessing_script.py (legacy)."
+            ),
         })
-        
-    return sorted(result_sources, key=lambda x: x["similarity"], reverse=True)
 
-if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    sources = list({item["source"] for item in engine.corpus_data})
+
+    # PAN-specific stats
+    pan_stats = {}
+    if engine.corpus_type == "pan":
+        from collections import Counter
+        type_counts = Counter(
+            item.get("source_type", "unknown") for item in engine.corpus_data
+        )
+        doc_ids = {item.get("doc_id", "") for item in engine.corpus_data}
+        pan_stats = {
+            "source_sentences":     type_counts.get("source",     0),
+            "suspicious_sentences": type_counts.get("suspicious", 0),
+            "unique_documents":     len(doc_ids),
+        }
+
+    return jsonify({
+        "loaded":      True,
+        "size":        len(engine.corpus_data),
+        "corpusType":  engine.corpus_type,
+        "sources":     sources[:50],   # cap list for large PAN corpora
+        "faiss":       engine.faiss_index is not None,
+        "model":       engine.model_name,
+        **pan_stats,
+    })
+
+
+@app.route("/api/corpus/rebuild", methods=["POST"])
+def corpus_rebuild():
+    """
+    Trigger a hot-reload of corpus embeddings.
+    Call this after running corpus_preprocessing_script.py without restarting.
+    """
+    try:
+        engine.reload_corpus()
+        return jsonify({
+            "success": True,
+            "size":    len(engine.corpus_data),
+            "message": f"Corpus reloaded: {len(engine.corpus_data)} sentences.",
+        })
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
+
+@app.route("/api/analyze", methods=["POST"])
+def analyze_document():
+    """
+    Analyse an uploaded document for plagiarism.
+
+    Form fields
+    -----------
+    file      : PDF / DOCX / TXT file (required)
+    threshold : similarity threshold 0–100 (default 75)
+    topN      : number of top corpus matches per sentence (default 3)
+    """
+    # ── Validate file presence ────────────────────────────────────────────────
+    if "file" not in request.files:
+        return jsonify({"error": "No file part in the request."}), 400
+
+    file = request.files["file"]
+    if not file or file.filename == "":
+        return jsonify({"error": "No file selected."}), 400
+
+    if not allowed_file(file.filename):
+        return jsonify({
+            "error": "Unsupported file type. Please upload PDF, DOCX, or TXT."
+        }), 400
+
+    # ── Parse parameters ──────────────────────────────────────────────────────
+    threshold = _parse_threshold(request.form.get("threshold", 75))
+    top_n     = int(request.form.get("topN", 3))
+    top_n     = max(1, min(top_n, 10))   # Clamp to [1, 10]
+
+    filepath = None
+    try:
+        # ── Save upload ───────────────────────────────────────────────────────
+        filepath = save_upload(file, app.config["UPLOAD_FOLDER"])
+
+        # ── Extract text ──────────────────────────────────────────────────────
+        raw_text = extract_text(filepath)
+        if not raw_text or not raw_text.strip():
+            return jsonify({"error": "Could not extract any text from the document."}), 400
+
+        # ── Sentence tokenisation ─────────────────────────────────────────────
+        sentences = get_sentences(raw_text)
+        if not sentences:
+            return jsonify({
+                "error": "No valid sentences found. The document may be too short or empty."
+            }), 400
+
+        # ── Corpus check ──────────────────────────────────────────────────────
+        if not engine.corpus_data:
+            return jsonify({
+                "error": (
+                    "Internal corpus is empty. "
+                    "Please run corpus_preprocessing_script.py to build it."
+                )
+            }), 503
+
+        # ── Run analysis ──────────────────────────────────────────────────────
+        result = engine.analyze(sentences, threshold=threshold, top_n=top_n)
+        return jsonify(result)
+
+    except ValueError as ve:
+        return jsonify({"error": str(ve)}), 400
+    except Exception as e:
+        return jsonify({"error": f"Analysis failed: {str(e)}"}), 500
+    finally:
+        cleanup(filepath)
+
+
+@app.route("/api/evaluate", methods=["POST"])
+def evaluate_thresholds():
+    """
+    Evaluate a document across multiple thresholds.
+    Useful for threshold-tuning experiments.
+
+    Form fields
+    -----------
+    file       : PDF / DOCX / TXT file (required)
+    thresholds : comma-separated list of threshold values 0–100
+                 (default: "50,60,70,75,80,85,90")
+    """
+    if "file" not in request.files:
+        return jsonify({"error": "No file provided."}), 400
+
+    file = request.files["file"]
+    if not file or file.filename == "":
+        return jsonify({"error": "No file selected."}), 400
+
+    raw_thresholds = request.form.get("thresholds", "50,60,70,75,80,85,90")
+    try:
+        thresholds = [float(t.strip()) / 100.0 for t in raw_thresholds.split(",")]
+    except ValueError:
+        return jsonify({"error": "Invalid thresholds format."}), 400
+
+    filepath = None
+    try:
+        filepath  = save_upload(file, app.config["UPLOAD_FOLDER"])
+        raw_text  = extract_text(filepath)
+        sentences = get_sentences(raw_text)
+
+        if not sentences:
+            return jsonify({"error": "No valid sentences found."}), 400
+
+        results = engine.evaluate_thresholds(sentences, thresholds)
+        return jsonify({
+            "totalSentences": len(sentences),
+            "evaluation":     results,
+        })
+
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+    finally:
+        cleanup(filepath)
+
+
+# ── Entry point ───────────────────────────────────────────────────────────────
+if __name__ == "__main__":
+    app.run(debug=True, port=5000, host="0.0.0.0")

@@ -1,72 +1,186 @@
-# Plagiarism Detection System using Sentence-BERT
+# Plagiarism Detector — Production-Quality NLP System
 
-This project implements an end-to-end plagiarism detection system with a Flask backend and a React frontend. It uses `sentence-transformers` to encode sentences and compares uploaded documents against a local corpus to detect semantic similarity (paraphrasing or exact copying).
+Single-input plagiarism detection using **Sentence-BERT** contextual embeddings, **FAISS** fast search, and a React frontend with sentence-level highlighting.
+
+---
 
 ## Project Structure
+
 ```
-.
+Plagiarism_Detector/
 ├── backend/
-│   └── app.py                     # Flask API backend
-├── corpus/
-│   ├── nlp_basics.txt             # Sample corpus file
-│   └── ml_basics.txt              # Sample corpus file
-├── src/
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── PlagiarismDetector.jsx     # React frontend component
+│   ├── __init__.py
+│   ├── app.py                  # Flask REST API (all endpoints)
+│   ├── plagiarism_engine.py    # Core engine: SBERT + FAISS + metrics
+│   ├── preprocessing.py        # Text cleaning / sentence tokenisation
+│   └── similarity.py           # Cosine similarity utilities
+│
+├── corpus/                     # Source documents for comparison
+│   ├── nlp_basics.txt
+│   ├── ml_basics.txt
+│   ├── deep_learning.txt
+│   └── academic_writing.txt
+│
+├── models/
+│   └── corpus_embeddings.pkl   # Pre-computed embeddings (generated)
+│
 ├── utils/
-│   ├── preprocessing.py           # Text cleaning and tokenization
-│   └── text_extraction.py         # PDF, DOCX, TXT extraction
-├── corpus_preprocessing_script.py # Script to encode corpus into embeddings
-├── requirements.txt               # Python dependencies
-├── package.json                   # React dependencies
-└── README.md                      # Instructions
+│   ├── __init__.py
+│   ├── text_extraction.py      # PDF / DOCX / TXT extraction
+│   ├── preprocessing.py        # Shared preprocessing utilities
+│   └── file_handler.py         # Upload validation & cleanup
+│
+├── src/                        # React + Vite frontend
+│   ├── PlagiarismDetector.jsx  # Main UI component
+│   ├── App.jsx
+│   ├── index.css               # Design system / CSS variables
+│   └── main.jsx
+│
+├── corpus_preprocessing_script.py   # Build corpus embeddings
+├── run_backend.py                   # Start Flask server
+├── requirements.txt
+└── package.json
 ```
 
-## Step-by-Step Running Instructions
+---
 
-### 1. Setup Backend Environment
-Open a terminal in the project root directory and create a virtual environment (optional but recommended):
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+## Quick Start
 
-Install the required Python dependencies:
+### 1. Install Python dependencies
+
 ```bash
+# Create and activate a virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate        # macOS / Linux
+# venv\Scripts\activate         # Windows
+
 pip install -r requirements.txt
 ```
 
-### 2. Build the Corpus
-Before running the server, you need to extract and encode sentences from your internal corpus. Place any `.txt`, `.pdf`, or `.docx` files in the `corpus/` folder (two samples are already provided). Then run:
+> **Note on FAISS:** `faiss-cpu` is listed in requirements.txt. If installation fails on your platform, the system automatically falls back to sklearn cosine similarity — no functionality is lost.
+
+### 2. Build corpus embeddings
+
 ```bash
 python corpus_preprocessing_script.py
 ```
-This will download the `all-MiniLM-L6-v2` SBERT model (on first run), process the documents, and create a `corpus_embeddings.pkl` file.
 
-### 3. Start the Flask Backend
-Run the backend server:
+This scans the `corpus/` folder, encodes all sentences with SBERT, and saves `models/corpus_embeddings.pkl`.
+
+To use a custom corpus directory:
 ```bash
-python backend/app.py
+python corpus_preprocessing_script.py --corpus /path/to/docs --out models/corpus_embeddings.pkl
 ```
-The Flask server will start at `http://localhost:5000`.
 
-### 4. Setup and Run the Frontend
-Open a **new** terminal window (keep the backend running) in the project root directory.
-Install the Node.js dependencies:
+### 3. Start the Flask backend
+
+```bash
+python run_backend.py
+```
+
+Server starts at `http://localhost:5000`.
+
+### 4. Start the React frontend
+
 ```bash
 npm install
-```
-
-Start the Vite React development server:
-```bash
 npm run dev
 ```
-The frontend will be available at `http://localhost:5173`. 
 
-### 5. Using the Tool
-1. Open the frontend in your browser.
-2. Click the upload area to select a single document (TXT, PDF, or DOCX).
-3. Adjust the threshold slider (e.g., 75% for strict similarity, 50% for lenient).
-4. Click **Run Analysis**.
-5. The system will extract text, encode sentences, compare against the corpus, and highlight any plagiarized sentences.
+Frontend starts at `http://localhost:5173`. Open it in your browser.
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| `GET`  | `/api/health` | Server + corpus status |
+| `GET`  | `/api/corpus/status` | Corpus metadata |
+| `POST` | `/api/corpus/rebuild` | Hot-reload corpus without restart |
+| `POST` | `/api/analyze` | Analyse uploaded document |
+| `POST` | `/api/evaluate` | Multi-threshold evaluation |
+
+### POST /api/analyze
+
+**Form fields:**
+- `file` — PDF, DOCX, or TXT (required)
+- `threshold` — similarity threshold 0–100 (default: 75)
+- `topN` — top-N corpus matches per sentence (default: 3)
+
+**Response:**
+```json
+{
+  "overallSimilarity": 42.5,
+  "verdict": "Suspicious",
+  "totalSentences": 8,
+  "plagiarizedCount": 2,
+  "suspiciousCount": 2,
+  "plagiarismPercentage": 42.5,
+  "highestSimilarityScore": 94.3,
+  "highestSimilaritySentence": "...",
+  "sentences": [
+    {
+      "text": "...",
+      "status": "plagiarized",
+      "similarity": 94.3,
+      "source": "nlp_basics.txt",
+      "matchedExcerpt": "...",
+      "topMatches": [...]
+    }
+  ],
+  "sources": [...],
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1Score": 1.0
+  },
+  "threshold": 75.0
+}
+```
+
+---
+
+## Features
+
+| Feature | Implementation |
+|---------|---------------|
+| Single file upload | PDF / DOCX / TXT |
+| Text extraction | PyPDF2, python-docx, UTF-8/latin-1 fallback |
+| Preprocessing | NLTK sentence tokenisation, whitespace normalisation |
+| Embeddings | Sentence-BERT `all-MiniLM-L6-v2` |
+| Fast search | FAISS IndexFlatIP (cosine via L2-normalised vectors) |
+| Fallback search | sklearn cosine similarity |
+| Batch processing | Configurable batch size (default 64) |
+| Threshold detection | Plagiarised ≥ T, Suspicious ≥ 0.8T, Clean < 0.8T |
+| Paraphrase detection | Handled by SBERT semantic embeddings |
+| Top-N matches | Returns top-3 corpus matches per sentence |
+| Aggregation | Total / plagiarised / suspicious counts + % |
+| Evaluation metrics | Precision, Recall, F1 (threshold-based pseudo labels) |
+| Threshold tuning | `/api/evaluate` endpoint tests multiple thresholds |
+| UI highlighting | Red = plagiarised, Yellow = suspicious |
+| Hover tooltips | Similarity score + source + matched excerpt |
+| Report tab | Full structured summary |
+| Hot corpus reload | `/api/corpus/rebuild` without server restart |
+
+---
+
+## Adding Documents to the Corpus
+
+1. Drop `.txt`, `.pdf`, or `.docx` files into the `corpus/` folder.
+2. Re-run `python corpus_preprocessing_script.py`.
+3. Either restart the server or call `POST /api/corpus/rebuild`.
+
+---
+
+## Threshold Tuning
+
+Test how different thresholds affect detection on a document:
+
+```bash
+curl -X POST http://localhost:5000/api/evaluate \
+  -F "file=@your_document.txt" \
+  -F "thresholds=50,60,70,75,80,85,90"
+```
+
+Response shows plagiarised/suspicious counts at each threshold level.

@@ -1,0 +1,59 @@
+Apache Spark is an open-source distributed computing framework designed for large-scale data processing. It provides an in-memory computing model that is significantly faster than traditional disk-based processing frameworks like Hadoop MapReduce.
+
+Apache Spark is utilized for scalable geospatial processing and Parquet-based storage in distributed analytics pipelines. Spark's ability to process large volumes of data in parallel across a cluster makes it well-suited for big data geospatial applications.
+
+Spark DataFrames provide a distributed collection of data organized into named columns, similar to a table in a relational database. DataFrames support a wide range of operations including filtering, aggregation, joining, and transformation that can be executed in parallel across a cluster.
+
+Parquet is a columnar storage format that provides efficient compression and encoding schemes for storing large datasets. Parquet-based storage enables efficient querying and downstream analytics by allowing selective reading of columns without loading the entire dataset.
+
+Distributed geospatial processing involves partitioning spatial data into tiles or partitions that can be processed in parallel across multiple computing nodes. This approach enables processing of large-scale raster datasets that would be too large to fit in the memory of a single machine.
+
+GeoTIFF rasters are partitioned into spatial tiles and converted into Spark DataFrames for scalable processing. Spatial partitioning ensures that geographically adjacent data is processed together, reducing data shuffling and improving processing efficiency.
+
+Scalable geospatial analytics requires efficient data structures and algorithms that can handle large volumes of spatial data. Distributed computing frameworks like Apache Spark provide the infrastructure needed for scalable geospatial analysis.
+
+The benchmarking of Spark-based distributed processing against traditional single-node execution evaluates computational scalability and performance improvements. Distributed processing typically achieves significant speedups for large-scale data processing tasks.
+
+Big data analytics involves processing and analyzing datasets that are too large or complex for traditional data processing tools. Big data technologies such as Hadoop, Spark, and cloud computing platforms enable analysis of petabyte-scale datasets.
+
+Cloud computing provides on-demand access to computing resources including servers, storage, databases, and software over the internet. Cloud platforms such as Google Cloud, Amazon Web Services, and Microsoft Azure provide the infrastructure needed for large-scale data analytics.
+
+Google Earth Engine is a cloud-based platform for planetary-scale geospatial analysis. It provides access to a large catalog of satellite imagery and geospatial datasets, along with the computational resources needed to process them at scale.
+
+USGS EarthExplorer is a web-based interface for searching and downloading satellite imagery and other geospatial data from the United States Geological Survey. It provides access to Landsat, MODIS, and other satellite datasets.
+
+NASA LP DAAC (Land Processes Distributed Active Archive Center) is a data center that archives and distributes land remote sensing data products. It provides access to MODIS, VIIRS, and other land surface data products.
+
+APIs (Application Programming Interfaces) enable programmatic access to data and services. Satellite data APIs allow automated downloading and processing of satellite imagery without manual intervention.
+
+A rolling temporal window is used to dynamically fetch the latest available satellite observations. This approach ensures that the analysis always uses the most recent data and enables near-real-time monitoring.
+
+Streamlit is an open-source Python framework for building interactive web applications for data science and machine learning. It enables rapid development of data dashboards without requiring web development expertise.
+
+Plotly is a Python graphing library that enables creation of interactive charts and visualizations. It supports a wide range of chart types including line charts, bar charts, scatter plots, and geographic maps.
+
+Folium is a Python library for creating interactive maps using Leaflet.js. It enables visualization of geospatial data on interactive maps with features such as markers, popups, and choropleth layers.
+
+PyDeck is a Python wrapper for the deck.gl WebGL-powered visualization framework. It enables creation of high-performance 3D geospatial visualizations including 3D heat maps, point clouds, and arc layers.
+
+An interactive dashboard provides a user-friendly interface for exploring and visualizing complex data. Dashboards enable non-technical users to interact with data and gain insights without requiring programming skills.
+
+Time-series analysis involves analyzing data collected over time to identify trends, seasonal patterns, and anomalies. Urban heat island time-series analysis reveals how temperature patterns change over time in response to urbanization and climate change.
+
+Automated alert systems monitor data streams and generate notifications when predefined thresholds are exceeded. In urban heat island monitoring, automated alerts can notify city officials when heat risk exceeds dangerous levels.
+
+Email-based alert generation enables automated notification of stakeholders when critical conditions are detected. Automated alerts reduce response time and ensure that relevant parties are informed promptly.
+
+Machine learning models can be trained on historical satellite data to forecast future urban temperature conditions. Predictive models enable proactive planning and early warning for heat wave events.
+
+Spark MLlib is the machine learning library for Apache Spark that provides scalable implementations of common machine learning algorithms. It enables training of machine learning models on large datasets using distributed computing.
+
+Random Forest is an ensemble machine learning algorithm that builds multiple decision trees and combines their predictions. It is widely used for classification and regression tasks and is known for its robustness and ability to handle high-dimensional data.
+
+Model validation involves evaluating the performance of a machine learning model on held-out test data. Common validation metrics include accuracy, precision, recall, F1-score, mean absolute error, and root mean square error.
+
+Distributed raster analytics involves processing large raster datasets using distributed computing frameworks. Operations such as map algebra, zonal statistics, and spatial aggregation can be parallelized across multiple computing nodes.
+
+The twelve-stage analytics pipeline integrates satellite data acquisition, preprocessing, analysis, visualization, and alerting into a comprehensive workflow. Pipeline-based architectures enable modular development and maintenance of complex data processing systems.
+
+Multi-city analysis enables comparison of urban heat island patterns across different cities and regions. Comparative analysis reveals how factors such as city size, climate, and urban morphology influence heat island intensity.
